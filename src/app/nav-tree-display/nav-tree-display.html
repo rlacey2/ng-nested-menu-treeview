@@ -1,0 +1,48 @@
+<ul>
+  @for (node of nodes; track node.id) {
+    <li>
+      <!-- Expand / collapse -->
+    
+      @if (node.children.length) {
+        <span
+          class="cursor-pointer caret"
+          [class]="node.expand ? 'fas fa-caret-down' : 'fas fa-caret-right'"
+          (click)="toggleExpand(node)">
+        </span>
+      }
+      @else { <!-- alignment issues and inline restrictions to keep checkboxes in a near column when siblings -->
+           <span class="font0_5"> 
+        &nbsp;&nbsp;
+ </span>
+      }
+     
+
+      <!-- Checkbox --> 
+      <span
+        class="mx-1"
+        [class]="
+          node.checked
+            ? 'fas fa-check-square'
+            : hasIndeterminate(node)
+              ? 'fas fa-minus-square'
+              : 'far fa-square'
+        "
+        (click)="toggleCheck(node)">
+      </span>
+
+      <!-- Label -->
+      <span class="cursor-pointer" (click)="toggleExpand(node)">
+        {{ node.name }}
+      </span>
+ 
+      <!-- Recursive children -->
+   <!--    @if (node.children.length && node.expand) { -->
+         @if (node.children.length && node.expand ) {
+        <nav-tree-display
+          [nodes]="node.children"
+          [state]="state">
+        </nav-tree-display>
+      }
+    </li>
+  }
+</ul>

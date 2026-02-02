@@ -1,0 +1,14 @@
+ .node {
+   border-left: 2px solid #ddd;
+   /*  padding-left: 4px; */
+   /*
+   margin-top: 2px;
+   margin-bottom: 2px;
+   */
+ }
+
+ .delete {
+   margin-left: 8px;
+   color: #b00020;
+ }
+ 

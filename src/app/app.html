@@ -1,0 +1,133 @@
+<div class="  d-flex flex-column   vh-100 p-0 overflow-hidden">
+
+  <div class="h3 d-flex justify-content-center">Dynamic Nested Menu/Tree Builder</div>
+
+  <div class="d-flex flex-row justify-content-start ">
+    <button class="btn btn-sm btn2026 btn-outline-secondary" (click)="export()">⬇ Export JSON</button>
+
+    <input type="file" (change)="import($event)">
+
+  </div>
+
+
+
+  <div class="d-flex flex-row justify-content-center overflow-hidden">
+
+    <div class="d-flex flex-column px-2 mx-2 bg-warning overflow-hidden ">
+
+      <div class="d-flex flex-column overflow-hidden ">
+        <div class="d-flex flex-row   ">
+          <div class="h6">Nested</div>
+
+          <div class="ms-auto font0_625 ">
+            <button (click)="addRoot()">Add Root</button>
+            <button (click)="save()">Save</button>
+            <button (click)="reset()">Reset</button>
+          </div>
+
+        </div>
+
+        <div class="scroll-y">
+
+
+          <app-nav-item-editor [item]="navItems[0]" [depth]="0" [index]="0" 
+            (remove)="navItems.splice(0, 1); save()" (changed)="save()">
+          </app-nav-item-editor>
+
+
+    <!--
+          @for(item of navItems; track $index) {
+            <div  >
+              
+            
+          <app-nav-item-editor [item]="item" [depth]="0" [index]="$index+1" 
+            (remove)="navItems.splice($index, 1); save()" (changed)="save()">
+          </app-nav-item-editor>
+          </div>
+          }
+ -->
+ 
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column px-2 mx-2 b">
+
+      <div class="d-flex flex-column overflow-hidden">
+        <h6>Treeview</h6>
+
+        <div class="d-flex flex-column scroll-y">
+          <nav-tree-display [nodes]="navItems" [state]="navState">
+          </nav-tree-display>
+        </div>
+
+        <!--
+        @if(0) {
+        <hr>
+        @for ( group of navItems; track $index; let i = $index) {
+        <ul>
+          <span class="font-weight-bold text-primary">{{group.name}}</span>
+          @for ( item of group.children; track $index; let j = $index) {
+
+          <li>
+
+            <span class="cursor-pointer caret" [class]="item.expand ? 'fas fa-caret-down' : 'fas fa-caret-right'"
+              (click)="item.expand = !item.expand"></span>
+            <span class="mx-1" [class]="item.checked ? 'fas fa-check-square' : 
+      (checkMinusSquare(item) ? 'fas fa-minus-square' : 'far fa-square')" (click)="checkParent(i, j)">
+            </span>
+            <span class="cursor-pointer" (click)="item.expand = !item.expand">{{item.name}}</span>
+            <ul [class.d-none]="!item.expand">
+              @for ( child of item.children; track $index; let k = $index) {
+              <li>
+                <span class="mr-1" [class]="child.checked ? 'fas fa-check-square' : 'far fa-square'"
+                  (click)="checkChild(i, j, k)">
+                </span>
+                <span class="cursor-pointer ms-1" (click)="checkChild(i, j, k)">{{child.name}}</span>
+              </li>
+              }
+            </ul>
+          </li>
+
+          }
+        </ul>
+        }
+
+        }
+      -->
+      </div>
+
+    </div>
+
+    <div class="d-flex flex-column px-2 mx-2 bg-info">
+
+      <div class="d-flex flex-column overflow-hidden">
+        <h6>json</h6>
+        <pre class="scroll-y">{{ navItems | json }}</pre>
+      </div>
+
+    </div>
+
+
+
+
+  </div>
+
+
+  <hr>
+  <!--
+see https://stackblitz.com/edit/create-tree-view-angular
+
+<i>Liked it? Check out my facebook : <a href="https://www.facebook.com/thien.vuonghuu">Vương Hữu Thiện</a> or <a href="https://stackoverflow.com/users/story/12569619/">Follow me on Stackoverflow</a></i>
+<br>
+<i>Any questions please send to myGmail: <b>vuonghuuthientk@gmail.com</b></i>
+
+
+-->
+
+
+
+
+
+
+</div>
